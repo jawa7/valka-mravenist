@@ -1,3 +1,6 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <cassert>
 #include <iostream>
 #include <memory>
@@ -7,7 +10,7 @@
 #include "RockTerrain.h"
 #include "TestMapFactory.h"
 
-class Unit {};
+#include "WorkerAnt.h"
 class Chamber {};
 
 static void testBoardInitialization() {
@@ -50,8 +53,8 @@ static void testTerrainChange() {
 static void testOccupancy() {
     GameBoard board(3, 3);
     Tile* tile = board.getTile(1, 1);
-    Unit unit;
-    Unit otherUnit;
+    WorkerAnt unit(1, 0);
+    WorkerAnt otherUnit(2, 0);
     Chamber chamber;
 
     assert(!tile->isOccupied());
@@ -62,6 +65,7 @@ static void testOccupancy() {
     assert(!tile->isOccupied());
     assert(tile->placeChamber(&chamber));
     assert(tile->hasChamber());
+    assert(!tile->placeUnit(&unit));
 }
 
 static void testFactoryMap() {

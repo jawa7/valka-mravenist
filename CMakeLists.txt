@@ -20,6 +20,14 @@ add_library(map STATIC
 target_include_directories(map PUBLIC src/map)
 target_compile_features(map PUBLIC cxx_std_20)
 
+add_library(units STATIC
+    src/units/Unit.cpp
+    src/units/WorkerAnt.cpp
+)
+target_include_directories(units PUBLIC src/units)
+target_compile_features(units PUBLIC cxx_std_20)
+target_link_libraries(units PUBLIC map)
+
 add_library(gui STATIC
     src/gui/MapModel.h
     src/gui/MapModel.cpp
@@ -30,7 +38,7 @@ add_library(gui STATIC
 )
 target_include_directories(gui PUBLIC src/gui)
 target_compile_features(gui PUBLIC cxx_std_20)
-target_link_libraries(gui PUBLIC map Qt6::Quick)
+target_link_libraries(gui PUBLIC units Qt6::Quick)
 
 add_executable(valka_mravenist
     src/main.cpp
@@ -53,8 +61,12 @@ target_link_libraries(valka_mravenist PRIVATE gui)
 
 if(BUILD_TESTING)
     add_executable(valka_mravenist_map_tests tests/map_tests.cpp)
-    target_link_libraries(valka_mravenist_map_tests PRIVATE map)
+    target_link_libraries(valka_mravenist_map_tests PRIVATE units)
     add_test(NAME map_tests COMMAND valka_mravenist_map_tests)
+
+    add_executable(valka_mravenist_unit_tests tests/unit_tests.cpp)
+    target_link_libraries(valka_mravenist_unit_tests PRIVATE units)
+    add_test(NAME unit_tests COMMAND valka_mravenist_unit_tests)
 
     add_executable(valka_mravenist_gui_tests tests/gui_tests.cpp)
     target_link_libraries(valka_mravenist_gui_tests PRIVATE gui Qt6::Core)
