@@ -4,6 +4,6 @@ WorkerAnt::WorkerAnt(int id, int ownerColonyId)
     : Unit(id, ownerColonyId, DefaultMaxHp, DefaultAttack,
            DefaultDefense, DefaultMovementRange, DefaultActionPoints) {}
 
-UnitType WorkerAnt::getType() const noexcept {
+UnitType WorkerAnt::getType() const {
     return UnitType::Worker;
 }

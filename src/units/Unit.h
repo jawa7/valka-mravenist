@@ -1,77 +1,53 @@
 #pragma once
 
 #include <memory>
-
 #include "UnitType.h"
 
 class GameBoard;
 
-// Base class for every ant/unit.  Unit is non-owning with respect to GameBoard:
-// the board holds Tile objects, while the colony/other gameplay layer owns units.
 class Unit {
 public:
     Unit(int id, int ownerColonyId, int maxHp, int baseAttack,
          int baseDefense, int movementRange, int maxActionPoints);
     virtual ~Unit();
-
     Unit(const Unit&) = delete;
     Unit& operator=(const Unit&) = delete;
-    Unit(Unit&&) = delete;
-    Unit& operator=(Unit&&) = delete;
 
-    [[nodiscard]] virtual UnitType getType() const noexcept = 0;
+    virtual UnitType getType() const = 0;
+    int getId() const { return m_id; }
+    int getOwnerColonyId() const { return m_ownerColonyId; }
+    int getCurrentHp() const { return m_currentHp; }
+    int getMaxHp() const { return m_maxHp; }
+    int getBaseAttack() const { return m_baseAttack; }
+    int getBaseDefense() const { return m_baseDefense; }
+    int getEffectiveDefense() const;
+    int getMovementRange() const { return m_movementRange; }
+    int getActionPoints() const { return m_actionPoints; }
+    int getMaxActionPoints() const { return m_maxActionPoints; }
+    bool isAlive() const { return m_currentHp > 0; }
+    bool isPlaced() const;
+    int getX() const { return isPlaced() ? m_x : -1; }
+    int getY() const { return isPlaced() ? m_y : -1; }
 
-    [[nodiscard]] int getId() const noexcept;
-    [[nodiscard]] int getOwnerColonyId() const noexcept;
-    [[nodiscard]] int getCurrentHp() const noexcept;
-    [[nodiscard]] int getMaxHp() const noexcept;
-    [[nodiscard]] int getBaseAttack() const noexcept;
-    [[nodiscard]] int getBaseDefense() const noexcept;
-    [[nodiscard]] int getEffectiveDefense() const;
-    [[nodiscard]] int getMovementRange() const noexcept;
-    [[nodiscard]] int getActionPoints() const noexcept;
-    [[nodiscard]] int getMaxActionPoints() const noexcept;
-    [[nodiscard]] bool isAlive() const noexcept;
-    [[nodiscard]] bool isPlaced() const noexcept;
-    // -1 means the unit is not on a currently existing game board.
-    [[nodiscard]] int getX() const noexcept;
-    [[nodiscard]] int getY() const noexcept;
-
-    // Spawn is free (no action points spent). Refuses occupied, impassable,
-    // out-of-range positions, dead units, or units already on a board.
-    [[nodiscard]] bool placeOnBoard(GameBoard& board, int x, int y);
-    // Clear a unit's tile without destroying it; also called by ~Unit().
-    void removeFromBoard() noexcept;
-
-    // Movement uses four-directional Dijkstra pathfinding with the terrain's
-    // movement costs. A move costs exactly one action point, and the total
-    // terrain cost of the path cannot exceed movementRange. Occupied tiles
-    // (units/chambers) cannot be crossed or entered.
-    [[nodiscard]] virtual bool canMoveTo(int x, int y) const;
-    [[nodiscard]] virtual bool moveTo(int x, int y);
-
-    // Damage has already been calculated by the combat system. This method
-    // only applies the final nonnegative amount (no double-counting defense).
-    // On death the unit is removed from the board and cannot act further.
+    bool placeOnBoard(GameBoard& board, int x, int y);
+    void removeFromBoard();
+    virtual bool canMoveTo(int x, int y) const;
+    virtual bool moveTo(int x, int y);
     virtual void takeDamage(int damage);
-    virtual void resetActionPoints() noexcept;
+    virtual void resetActionPoints();
 
 private:
-    [[nodiscard]] bool hasValidPlacement() const noexcept;
-    [[nodiscard]] int shortestPathCostTo(int targetX, int targetY) const;
-
-    const int m_id;
-    const int m_ownerColonyId;
+    int m_id;
+    int m_ownerColonyId;
     int m_currentHp;
-    const int m_maxHp;
-    const int m_baseAttack;
-    const int m_baseDefense;
-    const int m_movementRange;
+    int m_maxHp;
+    int m_baseAttack;
+    int m_baseDefense;
+    int m_movementRange;
     int m_actionPoints;
-    const int m_maxActionPoints;
-
-    GameBoard* m_board = nullptr;                 // never dereference if token expired
-    std::weak_ptr<void> m_boardLifetime;
+    int m_maxActionPoints;
+    GameBoard* m_board = nullptr;
+    std::weak_ptr<int> m_boardLifetime;
     int m_x = -1;
     int m_y = -1;
 };

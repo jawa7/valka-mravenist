@@ -1,5 +1,5 @@
 #ifdef NDEBUG
-#undef NDEBUG // Keep existing assert-based map tests active in Release builds.
+#undef NDEBUG
 #endif
 #include <cassert>
 #include <iostream>
@@ -9,8 +9,8 @@
 #include "GameBoard.h"
 #include "RockTerrain.h"
 #include "TestMapFactory.h"
-#include "WorkerAnt.h"
 
+#include "WorkerAnt.h"
 class Chamber {};
 
 static void testBoardInitialization() {
@@ -65,7 +65,7 @@ static void testOccupancy() {
     assert(!tile->isOccupied());
     assert(tile->placeChamber(&chamber));
     assert(tile->hasChamber());
-    assert(!tile->placeUnit(&unit)); // Chamber also blocks unit placement.
+    assert(!tile->placeUnit(&unit));
 }
 
 static void testFactoryMap() {
