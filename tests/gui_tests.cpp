@@ -81,6 +81,9 @@ void testGameSessionAndController()
     test_(session.mapModel().rowCount() == 80);
     test_(session.mapModel().boardWidth() == 10);
     test_(session.mapModel().boardHeight() == 8);
+    test_(session.board().getTile(1, 1)->getUnit() != nullptr);
+    test_(session.board().getTile(8, 6)->getUnit()->getOwnerColonyId() == 2);
+    test_(session.mapModel().data(session.mapModel().index(11, 0), MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
 
     GameController& controller = session.controller();
     test_(!controller.hasSelection());
