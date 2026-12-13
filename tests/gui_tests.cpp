@@ -164,12 +164,45 @@ void testUnitMovement()
     test_(controller.selectedY() == 3);
 }
 
+void testTurns()
+{
+    GameSession session;
+    GameController& controller = session.controller();
+    QString lastRejection;
+    QObject::connect(&controller, &GameController::actionRejected,
+                     [&lastRejection](const QString& reason) { lastRejection = reason; });
+
+    test_(controller.activeColony() == 1);
+    controller.handleTileClick(8, 4);
+    controller.handleTileClick(7, 4);
+    test_(lastRejection == QStringLiteral("Tato jednotka teď není na tahu."));
+    test_(session.board().getTile(8, 4)->getUnit() != nullptr);
+
+    controller.handleTileClick(1, 1);
+    controller.handleTileClick(2, 1);
+    controller.handleTileClick(3, 1);
+    test_(session.board().getTile(1, 1)->getUnit() == nullptr);
+    test_(session.board().getTile(3, 1)->getUnit()->getActionPoints() == 0);
+
+    controller.endTurn();
+    test_(controller.activeColony() == 2);
+    test_(!controller.hasSelection());
+    controller.handleTileClick(8, 4);
+    controller.handleTileClick(7, 4);
+    test_(session.board().getTile(7, 4)->getUnit() != nullptr);
+
+    controller.endTurn();
+    test_(controller.activeColony() == 1);
+    test_(session.board().getTile(3, 1)->getUnit()->getActionPoints() == 2);
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication app(argc, argv);
     testMapModel();
     testGameSessionAndController();
     testUnitMovement();
+    testTurns();
     if (failures == 0) {
         std::cout << "all checks passed\n";
         return 0;

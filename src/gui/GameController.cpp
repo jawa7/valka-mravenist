@@ -25,6 +25,11 @@ bool GameController::hasSelection() const
     return m_selectedX >= 0 && m_selectedY >= 0;
 }
 
+int GameController::activeColony() const
+{
+    return m_activeColony;
+}
+
 Unit* GameController::selectedUnit() const
 {
     if (!hasSelection()) {
@@ -57,6 +62,10 @@ void GameController::handleTileClick(int x, int y)
 void GameController::moveSelectedUnit(int x, int y)
 {
     Unit* unit = selectedUnit();
+    if (unit->getOwnerColonyId() != m_activeColony) {
+        emit actionRejected(QStringLiteral("Tato jednotka teď není na tahu."));
+        return;
+    }
     if (!unit->moveTo(x, y)) {
         emit actionRejected(QStringLiteral("Sem se jednotka nedostane."));
         return;
@@ -82,4 +91,18 @@ void GameController::clearSelection()
 void GameController::selectTile(int x, int y)
 {
     handleTileClick(x, y);
+}
+
+void GameController::endTurn()
+{
+    clearSelection();
+    m_activeColony = m_activeColony == 1 ? 2 : 1;
+
+    for (int i = 0; i < m_board.getTileCount(); ++i) {
+        Unit* unit = m_board.getTileAt(i)->getUnit();
+        if (unit && unit->getOwnerColonyId() == m_activeColony) {
+            unit->resetActionPoints();
+        }
+    }
+    emit activeColonyChanged();
 }

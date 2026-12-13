@@ -68,7 +68,7 @@ Page {
             anchors.left: backBtn.right
             anchors.leftMargin: 16
             anchors.verticalCenter: parent.verticalCenter
-            text: "Herní mapa (10×8)"
+            text: root.controller ? "Na tahu: kolonie " + root.controller.activeColony : "Herní mapa"
             font.pixelSize: 20
             font.bold: true
             color: "#29452d"
@@ -165,6 +165,31 @@ Page {
                     onClicked: {
                         if (root.controller) {
                             root.controller.clearSelection()
+                        }
+                    }
+                }
+
+                Button {
+                    width: parent.width
+                    height: 38
+                    text: "Konec tahu"
+                    contentItem: Text {
+                        text: parent.text
+                        font.pixelSize: 14
+                        font.bold: true
+                        color: "#29452d"
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle {
+                        color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#f1f4ed")
+                        border.color: "#8fa391"
+                        border.width: 1
+                        radius: 6
+                    }
+                    onClicked: {
+                        if (root.controller) {
+                            root.controller.endTurn()
                         }
                     }
                 }
