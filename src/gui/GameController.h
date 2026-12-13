@@ -12,6 +12,7 @@ class GameController : public QObject {
     Q_PROPERTY(int selectedX READ selectedX NOTIFY selectionChanged)
     Q_PROPERTY(int selectedY READ selectedY NOTIFY selectionChanged)
     Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionChanged)
+    Q_PROPERTY(QString selectionInfo READ selectionInfo NOTIFY selectionChanged)
     Q_PROPERTY(int activeColony READ activeColony NOTIFY activeColonyChanged)
 
 public:
@@ -21,6 +22,7 @@ public:
     int selectedY() const;
     bool hasSelection() const;
     int activeColony() const;
+    QString selectionInfo() const;
 
     Q_INVOKABLE void handleTileClick(int x, int y);
     Q_INVOKABLE void clearSelection();

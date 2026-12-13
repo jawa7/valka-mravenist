@@ -151,6 +151,7 @@ void testUnitMovement()
     test_(session.board().getTile(2, 1)->getUnit() != nullptr);
     test_(controller.selectedX() == 2);
     test_(controller.selectedY() == 1);
+    test_(controller.selectionInfo().contains(QStringLiteral("Akční body: 1/2")));
     test_(session.mapModel().data(session.mapModel().index(12, 0), MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
     test_(session.mapModel().data(session.mapModel().index(11, 0), MapModel::UnitTypeRole).toString().isEmpty());
 

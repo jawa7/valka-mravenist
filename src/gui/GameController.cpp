@@ -30,6 +30,22 @@ int GameController::activeColony() const
     return m_activeColony;
 }
 
+QString GameController::selectionInfo() const
+{
+    if (!hasSelection()) {
+        return QStringLiteral("Klikněte na políčko mapy.");
+    }
+
+    QString info = QStringLiteral("Souřadnice: [%1, %2]").arg(m_selectedX).arg(m_selectedY);
+    Unit* unit = selectedUnit();
+    if (unit) {
+        info += QStringLiteral("\nDělnice kolonie %1").arg(unit->getOwnerColonyId());
+        info += QStringLiteral("\nŽivoty: %1/%2").arg(unit->getCurrentHp()).arg(unit->getMaxHp());
+        info += QStringLiteral("\nAkční body: %1/%2").arg(unit->getActionPoints()).arg(unit->getMaxActionPoints());
+    }
+    return info;
+}
+
 Unit* GameController::selectedUnit() const
 {
     if (!hasSelection()) {

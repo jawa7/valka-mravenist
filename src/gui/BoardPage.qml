@@ -135,12 +135,7 @@ Page {
                     wrapMode: Text.WordWrap
                     color: "#526658"
                     font.pixelSize: 14
-                    text: {
-                        if (!root.controller || !root.controller.hasSelection) {
-                            return "Klikněte na políčko mapy."
-                        }
-                        return "Souřadnice: [" + root.controller.selectedX + ", " + root.controller.selectedY + "]"
-                    }
+                    text: root.controller ? root.controller.selectionInfo : ""
                 }
 
                 Button {
