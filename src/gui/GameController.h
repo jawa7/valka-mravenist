@@ -4,6 +4,8 @@
 #include <QString>
 
 class GameBoard;
+class MapModel;
+class Unit;
 
 class GameController : public QObject {
     Q_OBJECT
@@ -12,7 +14,7 @@ class GameController : public QObject {
     Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionChanged)
 
 public:
-    explicit GameController(const GameBoard& board, QObject* parent = nullptr);
+    GameController(GameBoard& board, MapModel& model, QObject* parent = nullptr);
 
     int selectedX() const;
     int selectedY() const;
@@ -27,8 +29,11 @@ signals:
     void actionRejected(const QString& reason);
 
 private:
-    const GameBoard& m_board;
+    Unit* selectedUnit() const;
+    void moveSelectedUnit(int x, int y);
+
+    GameBoard& m_board;
+    MapModel& m_model;
     int m_selectedX = -1;
     int m_selectedY = -1;
 };
-

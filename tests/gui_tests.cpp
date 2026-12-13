@@ -137,11 +137,39 @@ void testGameSessionAndController()
     test_(selectionSignals == 3);
 }
 
+void testUnitMovement()
+{
+    GameSession session;
+    GameController& controller = session.controller();
+    QString lastRejection;
+    QObject::connect(&controller, &GameController::actionRejected,
+                     [&lastRejection](const QString& reason) { lastRejection = reason; });
+
+    controller.handleTileClick(1, 1);
+    controller.handleTileClick(2, 1);
+    test_(session.board().getTile(1, 1)->getUnit() == nullptr);
+    test_(session.board().getTile(2, 1)->getUnit() != nullptr);
+    test_(controller.selectedX() == 2);
+    test_(controller.selectedY() == 1);
+    test_(session.mapModel().data(session.mapModel().index(12, 0), MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
+    test_(session.mapModel().data(session.mapModel().index(11, 0), MapModel::UnitTypeRole).toString().isEmpty());
+
+    controller.handleTileClick(9, 1);
+    test_(lastRejection == QStringLiteral("Sem se jednotka nedostane."));
+    test_(session.board().getTile(9, 1)->getUnit() == nullptr);
+    test_(controller.selectedX() == 2);
+
+    controller.handleTileClick(1, 3);
+    test_(controller.selectedX() == 1);
+    test_(controller.selectedY() == 3);
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication app(argc, argv);
     testMapModel();
     testGameSessionAndController();
+    testUnitMovement();
     if (failures == 0) {
         std::cout << "all checks passed\n";
         return 0;

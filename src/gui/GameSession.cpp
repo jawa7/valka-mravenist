@@ -5,7 +5,7 @@
 GameSession::GameSession()
     : m_board(TestMapFactory::create()),
       m_mapModel(*m_board),
-      m_controller(*m_board)
+      m_controller(*m_board, m_mapModel)
 {
     addWorker(1, 1, 1);
     addWorker(1, 1, 3);
