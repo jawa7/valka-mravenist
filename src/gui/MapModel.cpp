@@ -3,6 +3,7 @@
 #include <QString>
 #include "GameBoard.h"
 #include "Terrain.h"
+#include "Unit.h"
 
 MapModel::MapModel(const GameBoard& board, QObject* parent)
     : QAbstractListModel(parent), m_board(board)
@@ -59,8 +60,14 @@ QVariant MapModel::data(const QModelIndex& index, int role) const
         }
         return QStringLiteral("Unknown");
     case UnitTypeRole:
+        if (tile->getUnit() && tile->getUnit()->getType() == UnitType::Worker) {
+            return QStringLiteral("Worker");
+        }
         return QString();
     case OwnerColonyIdRole:
+        if (tile->getUnit()) {
+            return tile->getUnit()->getOwnerColonyId();
+        }
         return -1;
     default:
         return QVariant();

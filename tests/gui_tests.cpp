@@ -2,6 +2,7 @@
 #include "GameSession.h"
 #include "MapModel.h"
 #include "TestMapFactory.h"
+#include "WorkerAnt.h"
 #include <QCoreApplication>
 #include <QObject>
 #include <QString>
@@ -66,6 +67,12 @@ void testMapModel()
 
     model.refreshTiles(0, 0, 1, 0);
     test_(changedCount == 3);
+
+    WorkerAnt ant(1, 2);
+    test_(ant.placeOnBoard(*board, 5, 0));
+    QModelIndex antIndex = model.index(5, 0);
+    test_(model.data(antIndex, MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
+    test_(model.data(antIndex, MapModel::OwnerColonyIdRole).toInt() == 2);
 }
 
 void testGameSessionAndController()

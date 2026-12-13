@@ -14,7 +14,7 @@ Rectangle {
 
     readonly property bool isRock: terrainType === "Rock" || terrainType === "rock"
     readonly property color terrainColor: isRock ? "#9e9e9e" : "#8fd18b"
-    readonly property string unitSymbol: unitType === "Worker" || unitType === "worker" ? "D" : ""
+    readonly property string unitSymbol: unitType === "Worker" ? (ownerColonyId === 1 ? "D" : "d") : ""
 
     color: terrainColor
     radius: 3
