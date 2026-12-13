@@ -9,9 +9,14 @@ private:
     int m_width;
     int m_height;
     std::vector<std::vector<std::unique_ptr<Tile>>> m_tiles;
+    // Jednotka tak pozna, ze mapa uz neexistuje.
+    std::shared_ptr<int> m_lifetimeToken = std::make_shared<int>(0);
 
 public:
     GameBoard(int width, int height);
+    GameBoard(const GameBoard&) = delete;
+    GameBoard& operator=(const GameBoard&) = delete;
+    std::weak_ptr<int> getLifetimeToken() const { return m_lifetimeToken; }
 
     int getWidth() const;
     int getHeight() const;
