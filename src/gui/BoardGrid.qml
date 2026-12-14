@@ -4,16 +4,14 @@ Item {
     id: root
 
     property var boardModel: null
-    property int boardWidth: 0
-    property int boardHeight: 0
+    property int boardWidth: 10
+    property int boardHeight: 8
     property int selectedX: -1
     property int selectedY: -1
 
     signal tileClicked(int x, int y)
 
-    readonly property real tileSize: Math.max(1, Math.min(52, Math.floor(Math.min(
-        (width - 8) / Math.max(1, boardWidth),
-        (height - 8) / Math.max(1, boardHeight)))))
+    readonly property real tileSize: Math.min(52, Math.floor(Math.min(width / boardWidth, height / boardHeight)))
 
     GridView {
         id: grid
