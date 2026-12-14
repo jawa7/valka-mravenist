@@ -76,24 +76,9 @@ Page {
                 height: 12
             }
 
-            Button {
+            GameButton {
                 height: 42
                 text: "Zpět do menu"
-                contentItem: Text {
-                    text: parent.text
-                    font.pixelSize: 15
-                    font.bold: true
-                    color: "#29452d"
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    implicitWidth: 140
-                    color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#ffffff")
-                    border.color: "#8fa391"
-                    border.width: 1
-                    radius: 6
-                }
                 onClicked: root.backRequested()
             }
 

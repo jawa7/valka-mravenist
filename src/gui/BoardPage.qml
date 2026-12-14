@@ -34,27 +34,12 @@ Page {
         height: 52
         anchors.margins: 12
 
-        Button {
+        GameButton {
             id: backBtn
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             height: 38
             text: "Zpět do menu"
-            contentItem: Text {
-                text: parent.text
-                font.pixelSize: 14
-                font.bold: true
-                color: "#29452d"
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-            background: Rectangle {
-                implicitWidth: 120
-                color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#ffffff")
-                border.color: "#8fa391"
-                border.width: 1
-                radius: 6
-            }
             onClicked: {
                 if (root.controller) {
                     root.controller.clearSelection()
@@ -138,25 +123,11 @@ Page {
                     text: root.controller ? root.controller.selectionInfo : ""
                 }
 
-                Button {
+                GameButton {
                     width: parent.width
                     height: 38
                     text: "Zrušit výběr"
                     visible: root.controller && root.controller.hasSelection
-                    contentItem: Text {
-                        text: parent.text
-                        font.pixelSize: 14
-                        font.bold: true
-                        color: "#29452d"
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#f1f4ed")
-                        border.color: "#8fa391"
-                        border.width: 1
-                        radius: 6
-                    }
                     onClicked: {
                         if (root.controller) {
                             root.controller.clearSelection()
@@ -164,24 +135,10 @@ Page {
                     }
                 }
 
-                Button {
+                GameButton {
                     width: parent.width
                     height: 38
                     text: "Konec tahu"
-                    contentItem: Text {
-                        text: parent.text
-                        font.pixelSize: 14
-                        font.bold: true
-                        color: "#29452d"
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#f1f4ed")
-                        border.color: "#8fa391"
-                        border.width: 1
-                        radius: 6
-                    }
                     onClicked: {
                         if (root.controller) {
                             root.controller.endTurn()

@@ -39,66 +39,28 @@ Page {
             height: 16
         }
 
-        Button {
+        GameButton {
             width: parent.width
             height: 48
+            font.pixelSize: 16
             text: "Nová hra"
-            contentItem: Text {
-                text: parent.text
-                font.pixelSize: 16
-                font.bold: true
-                color: "#29452d"
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-            background: Rectangle {
-                color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#ffffff")
-                border.color: "#8fa391"
-                border.width: 1
-                radius: 6
-            }
             onClicked: root.newGameRequested()
         }
 
-        Button {
+        GameButton {
             width: parent.width
             height: 48
+            font.pixelSize: 16
             text: "Pravidla"
-            contentItem: Text {
-                text: parent.text
-                font.pixelSize: 16
-                font.bold: true
-                color: "#29452d"
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-            background: Rectangle {
-                color: parent.down ? "#d0dbc5" : (parent.hovered ? "#e0ebd8" : "#ffffff")
-                border.color: "#8fa391"
-                border.width: 1
-                radius: 6
-            }
             onClicked: root.rulesRequested()
         }
 
-        Button {
+        GameButton {
             width: parent.width
             height: 48
+            font.pixelSize: 16
             text: "Ukončit"
-            contentItem: Text {
-                text: parent.text
-                font.pixelSize: 16
-                font.bold: true
-                color: "#7a2a2a"
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-            background: Rectangle {
-                color: parent.down ? "#ebd0d0" : (parent.hovered ? "#f5dfdf" : "#ffffff")
-                border.color: "#b08585"
-                border.width: 1
-                radius: 6
-            }
+            textColor: "#7a2a2a"
             onClicked: root.quitRequested()
         }
     }
