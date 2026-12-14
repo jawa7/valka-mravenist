@@ -104,11 +104,6 @@ void GameController::clearSelection()
     emit selectionChanged();
 }
 
-void GameController::selectTile(int x, int y)
-{
-    handleTileClick(x, y);
-}
-
 void GameController::endTurn()
 {
     clearSelection();

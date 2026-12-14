@@ -26,7 +26,6 @@ public:
 
     Q_INVOKABLE void handleTileClick(int x, int y);
     Q_INVOKABLE void clearSelection();
-    Q_INVOKABLE void selectTile(int x, int y);
     Q_INVOKABLE void endTurn();
 
 signals:
