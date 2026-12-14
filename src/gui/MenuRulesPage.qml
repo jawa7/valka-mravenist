@@ -16,7 +16,7 @@ Page {
 
         Column {
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(Math.max(300, root.width - 40), 600)
+            width: root.width - 40
             spacing: 14
 
             Item {
@@ -33,7 +33,7 @@ Page {
 
             Label {
                 width: parent.width
-                text: "Dvě nebo více mravenčích kolonií soupeří o území zahrady."
+                text: "Dvě mravenčí kolonie soupeří o území zahrady."
                 color: "#2b3d2d"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
@@ -41,7 +41,7 @@ Page {
 
             Label {
                 width: parent.width
-                text: "Jednotky se pohybují po mapě s různými druhy terénu. Tráva, písek, kamení, listí a louže ovlivňují pohyb a obranu."
+                text: "Jednotky se pohybují po mapě. Tráva stojí 1 bod pohybu, kámen 2 body a dává +1 k obraně."
                 color: "#2b3d2d"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
@@ -49,7 +49,7 @@ Page {
 
             Label {
                 width: parent.width
-                text: "Dělnice (D / d) sbírají potravu pro stavbu nových komor mraveniště a líheň dalších kast."
+                text: "Dělnice (D / d) mají 2 akční body za tah, každý přesun stojí jeden."
                 color: "#2b3d2d"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
@@ -57,7 +57,7 @@ Page {
 
             Label {
                 width: parent.width
-                text: "Počasí může zaplavit nízko položená políčka, která po dešti opět vysychají."
+                text: "Hráči se střídají tlačítkem Konec tahu."
                 color: "#2b3d2d"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
