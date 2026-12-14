@@ -65,8 +65,8 @@ void testMapModel()
     model.refreshTile(0, 0);
     test_(changedCount == 1);
 
-    model.refreshTiles(0, 0, 1, 0);
-    test_(changedCount == 3);
+    model.refreshTile(1, 0);
+    test_(changedCount == 2);
 
     WorkerAnt ant(1, 2);
     test_(ant.placeOnBoard(*board, 5, 0));

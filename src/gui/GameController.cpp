@@ -87,7 +87,8 @@ void GameController::moveSelectedUnit(int x, int y)
         return;
     }
 
-    m_model.refreshTiles(m_selectedX, m_selectedY, x, y);
+    m_model.refreshTile(m_selectedX, m_selectedY);
+    m_model.refreshTile(x, y);
     m_selectedX = x;
     m_selectedY = y;
     emit selectionChanged();
