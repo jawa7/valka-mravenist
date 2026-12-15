@@ -2,6 +2,7 @@
 #include "GameSession.h"
 #include "MapModel.h"
 #include "TestMapFactory.h"
+#include "WorkerAnt.h"
 #include <QCoreApplication>
 #include <QObject>
 #include <QString>
@@ -64,8 +65,14 @@ void testMapModel()
     model.refreshTile(0, 0);
     test_(changedCount == 1);
 
-    model.refreshTiles(0, 0, 1, 0);
-    test_(changedCount == 3);
+    model.refreshTile(1, 0);
+    test_(changedCount == 2);
+
+    WorkerAnt ant(1, 2);
+    test_(ant.placeOnBoard(*board, 5, 0));
+    QModelIndex antIndex = model.index(5, 0);
+    test_(model.data(antIndex, MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
+    test_(model.data(antIndex, MapModel::OwnerColonyIdRole).toInt() == 2);
 }
 
 void testGameSessionAndController()
@@ -74,6 +81,9 @@ void testGameSessionAndController()
     test_(session.mapModel().rowCount() == 80);
     test_(session.mapModel().boardWidth() == 10);
     test_(session.mapModel().boardHeight() == 8);
+    test_(session.board().getTile(1, 1)->getUnit() != nullptr);
+    test_(session.board().getTile(8, 6)->getUnit()->getOwnerColonyId() == 2);
+    test_(session.mapModel().data(session.mapModel().index(11, 0), MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
 
     GameController& controller = session.controller();
     test_(!controller.hasSelection());
@@ -127,11 +137,73 @@ void testGameSessionAndController()
     test_(selectionSignals == 3);
 }
 
+void testUnitMovement()
+{
+    GameSession session;
+    GameController& controller = session.controller();
+    QString lastRejection;
+    QObject::connect(&controller, &GameController::actionRejected,
+                     [&lastRejection](const QString& reason) { lastRejection = reason; });
+
+    controller.handleTileClick(1, 1);
+    controller.handleTileClick(2, 1);
+    test_(session.board().getTile(1, 1)->getUnit() == nullptr);
+    test_(session.board().getTile(2, 1)->getUnit() != nullptr);
+    test_(controller.selectedX() == 2);
+    test_(controller.selectedY() == 1);
+    test_(controller.selectionInfo().contains(QStringLiteral("Akční body: 1/2")));
+    test_(session.mapModel().data(session.mapModel().index(12, 0), MapModel::UnitTypeRole).toString() == QStringLiteral("Worker"));
+    test_(session.mapModel().data(session.mapModel().index(11, 0), MapModel::UnitTypeRole).toString().isEmpty());
+
+    controller.handleTileClick(9, 1);
+    test_(lastRejection == QStringLiteral("Sem se jednotka nedostane."));
+    test_(session.board().getTile(9, 1)->getUnit() == nullptr);
+    test_(controller.selectedX() == 2);
+
+    controller.handleTileClick(1, 3);
+    test_(controller.selectedX() == 1);
+    test_(controller.selectedY() == 3);
+}
+
+void testTurns()
+{
+    GameSession session;
+    GameController& controller = session.controller();
+    QString lastRejection;
+    QObject::connect(&controller, &GameController::actionRejected,
+                     [&lastRejection](const QString& reason) { lastRejection = reason; });
+
+    test_(controller.activeColony() == 1);
+    controller.handleTileClick(8, 4);
+    controller.handleTileClick(7, 4);
+    test_(lastRejection == QStringLiteral("Tato jednotka teď není na tahu."));
+    test_(session.board().getTile(8, 4)->getUnit() != nullptr);
+
+    controller.handleTileClick(1, 1);
+    controller.handleTileClick(2, 1);
+    controller.handleTileClick(3, 1);
+    test_(session.board().getTile(1, 1)->getUnit() == nullptr);
+    test_(session.board().getTile(3, 1)->getUnit()->getActionPoints() == 0);
+
+    controller.endTurn();
+    test_(controller.activeColony() == 2);
+    test_(!controller.hasSelection());
+    controller.handleTileClick(8, 4);
+    controller.handleTileClick(7, 4);
+    test_(session.board().getTile(7, 4)->getUnit() != nullptr);
+
+    controller.endTurn();
+    test_(controller.activeColony() == 1);
+    test_(session.board().getTile(3, 1)->getUnit()->getActionPoints() == 2);
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication app(argc, argv);
     testMapModel();
     testGameSessionAndController();
+    testUnitMovement();
+    testTurns();
     if (failures == 0) {
         std::cout << "all checks passed\n";
         return 0;

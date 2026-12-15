@@ -3,6 +3,7 @@
 #include <QString>
 #include "GameBoard.h"
 #include "Terrain.h"
+#include "Unit.h"
 
 MapModel::MapModel(const GameBoard& board, QObject* parent)
     : QAbstractListModel(parent), m_board(board)
@@ -29,21 +30,13 @@ int MapModel::rowCount(const QModelIndex& parent) const
 
 QVariant MapModel::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid() || index.column() != 0 || index.row() < 0 || index.row() >= m_board.getTileCount()) {
+    if (!index.isValid()) {
         return QVariant();
     }
 
-    const int width = boardWidth();
-    if (width <= 0) {
-        return QVariant();
-    }
-
-    const int x = index.row() % width;
-    const int y = index.row() / width;
+    int x = index.row() % boardWidth();
+    int y = index.row() / boardWidth();
     const Tile* tile = m_board.getTile(x, y);
-    if (!tile) {
-        return QVariant();
-    }
 
     switch (role) {
     case XRole:
@@ -51,16 +44,19 @@ QVariant MapModel::data(const QModelIndex& index, int role) const
     case YRole:
         return y;
     case TerrainTypeRole:
-        switch (tile->getTerrain().getType()) {
-        case TerrainType::Grass:
-            return QStringLiteral("Grass");
-        case TerrainType::Rock:
+        if (tile->getTerrain().getType() == TerrainType::Rock) {
             return QStringLiteral("Rock");
         }
-        return QStringLiteral("Unknown");
+        return QStringLiteral("Grass");
     case UnitTypeRole:
+        if (tile->getUnit() && tile->getUnit()->getType() == UnitType::Worker) {
+            return QStringLiteral("Worker");
+        }
         return QString();
     case OwnerColonyIdRole:
+        if (tile->getUnit()) {
+            return tile->getUnit()->getOwnerColonyId();
+        }
         return -1;
     default:
         return QVariant();
@@ -80,19 +76,10 @@ QHash<int, QByteArray> MapModel::roleNames() const
 
 void MapModel::refreshTile(int x, int y)
 {
-    if (!m_board.isValidPosition(x, y) || boardWidth() <= 0) {
+    if (!m_board.isValidPosition(x, y)) {
         return;
     }
-    const int row = y * boardWidth() + x;
-    const QModelIndex modelIdx = index(row, 0);
+    QModelIndex modelIdx = index(y * boardWidth() + x, 0);
     emit dataChanged(modelIdx, modelIdx, {TerrainTypeRole, UnitTypeRole, OwnerColonyIdRole});
-}
-
-void MapModel::refreshTiles(int x1, int y1, int x2, int y2)
-{
-    refreshTile(x1, y1);
-    if (x1 != x2 || y1 != y2) {
-        refreshTile(x2, y2);
-    }
 }
 
