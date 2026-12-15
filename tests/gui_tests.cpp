@@ -197,6 +197,23 @@ void testTurns()
     test_(session.board().getTile(3, 1)->getUnit()->getActionPoints() == 2);
 }
 
+void testNewGame()
+{
+    GameSession session;
+    GameController& controller = session.controller();
+    controller.handleTileClick(1, 1);
+    controller.handleTileClick(2, 1);
+    controller.endTurn();
+
+    session.newGame();
+    test_(session.board().getTile(2, 1)->getUnit() == nullptr);
+    test_(session.board().getTile(1, 1)->getUnit() != nullptr);
+    test_(session.board().getTile(1, 1)->getUnit()->getActionPoints() == 2);
+    test_(session.board().getTile(8, 6)->getUnit() != nullptr);
+    test_(controller.activeColony() == 1);
+    test_(!controller.hasSelection());
+}
+
 int main(int argc, char* argv[])
 {
     QCoreApplication app(argc, argv);
@@ -204,6 +221,7 @@ int main(int argc, char* argv[])
     testGameSessionAndController();
     testUnitMovement();
     testTurns();
+    testNewGame();
     if (failures == 0) {
         std::cout << "all checks passed\n";
         return 0;

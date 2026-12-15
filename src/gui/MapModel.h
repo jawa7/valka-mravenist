@@ -32,6 +32,7 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     void refreshTile(int x, int y);
+    void refreshAll();
 
 private:
     const GameBoard& m_board;

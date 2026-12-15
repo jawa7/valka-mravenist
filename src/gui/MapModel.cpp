@@ -83,3 +83,7 @@ void MapModel::refreshTile(int x, int y)
     emit dataChanged(modelIdx, modelIdx, {TerrainTypeRole, UnitTypeRole, OwnerColonyIdRole});
 }
 
+void MapModel::refreshAll()
+{
+    emit dataChanged(index(0), index(rowCount() - 1));
+}

@@ -11,6 +11,7 @@ int main(int argc, char* argv[])
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("mapModel", &session.mapModel());
     engine.rootContext()->setContextProperty("gameController", &session.controller());
+    engine.rootContext()->setContextProperty("gameSession", &session);
     engine.loadFromModule("AntWar", "Main");
     return app.exec();
 }

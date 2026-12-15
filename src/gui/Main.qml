@@ -3,6 +3,9 @@ import QtQuick.Controls
 
 ApplicationWindow {
     id: window
+
+    property bool gameStarted: false
+
     width: 760
     height: 540
     minimumWidth: 620
@@ -28,7 +31,13 @@ ApplicationWindow {
         id: homePage
 
         MenuHomePage {
-            onNewGameRequested: stack.push(boardPage)
+            canContinue: window.gameStarted
+            onNewGameRequested: {
+                gameSession.newGame()
+                window.gameStarted = true
+                stack.push(boardPage)
+            }
+            onContinueRequested: stack.push(boardPage)
             onRulesRequested: stack.push(rulesPage)
             onQuitRequested: Qt.quit()
         }

@@ -4,7 +4,10 @@ import QtQuick.Controls
 Page {
     id: root
 
+    property bool canContinue: false
+
     signal newGameRequested()
+    signal continueRequested()
     signal rulesRequested()
     signal quitRequested()
 
@@ -45,6 +48,15 @@ Page {
             font.pixelSize: 16
             text: "Nová hra"
             onClicked: root.newGameRequested()
+        }
+
+        GameButton {
+            width: parent.width
+            height: 48
+            font.pixelSize: 16
+            text: "Pokračovat"
+            visible: root.canContinue
+            onClicked: root.continueRequested()
         }
 
         GameButton {

@@ -23,6 +23,7 @@ public:
     bool hasSelection() const;
     int activeColony() const;
     QString selectionInfo() const;
+    void reset();
 
     Q_INVOKABLE void handleTileClick(int x, int y);
     Q_INVOKABLE void clearSelection();

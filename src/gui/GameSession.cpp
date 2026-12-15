@@ -7,10 +7,18 @@ GameSession::GameSession()
       m_mapModel(*m_board),
       m_controller(*m_board, m_mapModel)
 {
+    newGame();
+}
+
+void GameSession::newGame()
+{
+    m_controller.reset();
+    m_units.clear();
     addWorker(1, 1, 1);
     addWorker(1, 1, 3);
     addWorker(2, 8, 4);
     addWorker(2, 8, 6);
+    m_mapModel.refreshAll();
 }
 
 void GameSession::addWorker(int colonyId, int x, int y)

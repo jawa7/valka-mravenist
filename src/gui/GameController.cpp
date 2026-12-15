@@ -118,3 +118,10 @@ void GameController::endTurn()
     }
     emit activeColonyChanged();
 }
+
+void GameController::reset()
+{
+    clearSelection();
+    m_activeColony = 1;
+    emit activeColonyChanged();
+}

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QObject>
 #include <memory>
 #include <vector>
 #include "GameBoard.h"
@@ -7,9 +8,13 @@
 #include "MapModel.h"
 #include "Unit.h"
 
-class GameSession {
+class GameSession : public QObject {
+    Q_OBJECT
+
 public:
     GameSession();
+
+    Q_INVOKABLE void newGame();
 
     MapModel& mapModel();
     GameController& controller();
