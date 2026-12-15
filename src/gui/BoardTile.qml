@@ -14,19 +14,26 @@ Rectangle {
 
     readonly property bool isRock: terrainType === "Rock"
     readonly property color terrainColor: isRock ? "#9e9e9e" : "#8fd18b"
-    readonly property string unitSymbol: unitType === "Worker" ? (ownerColonyId === 1 ? "D" : "d") : ""
+    readonly property string picture: unitType === "Worker" ? "🐜" : (isRock ? "🪨" : "")
 
     color: terrainColor
     radius: 3
     border.color: highlighted ? "#e5a322" : "#628064"
     border.width: highlighted ? 3 : 1
 
+    Rectangle {
+        anchors.centerIn: parent
+        width: root.width * 0.8
+        height: width
+        radius: width / 2
+        color: root.ownerColonyId === 1 ? "#f5b3a8" : "#a9cdf2"
+        visible: root.unitType !== ""
+    }
+
     Text {
         anchors.centerIn: parent
-        text: root.unitSymbol !== "" ? root.unitSymbol : (root.isRock ? "#" : ".")
-        color: root.unitSymbol !== "" ? (root.ownerColonyId === 2 ? "#23558b" : "#8b2929") : (root.isRock ? "#555555" : "#5d8b59")
-        font.bold: true
-        font.pixelSize: Math.max(12, Math.min(root.width, root.height) * 0.45)
+        text: root.picture
+        font.pixelSize: 24
     }
 
     MouseArea {

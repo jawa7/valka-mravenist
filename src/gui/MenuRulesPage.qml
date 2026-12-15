@@ -49,7 +49,7 @@ Page {
 
             Label {
                 width: parent.width
-                text: "Dělnice (D / d) mají 2 akční body za tah, každý přesun stojí jeden."
+                text: "Dělnice mají 2 akční body za tah, každý přesun stojí jeden."
                 color: "#2b3d2d"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
